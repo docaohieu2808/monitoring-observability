@@ -5,7 +5,7 @@ RUN go mod download
 COPY *.go ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/custom-exporter .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -u 10001 exporter
 COPY --from=builder /out/custom-exporter /usr/local/bin/custom-exporter
 USER 10001
